@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesso Prime — Soluções em Gesso (demonstração)</title>
+<meta name="description" content="Demonstração conceitual de site profissional para empresa de gesso: gesso 3D, sancas, forros, drywall e molduras.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, premium, local craftsman — a real plaster company that takes finishing seriously.
+IDEA: a finished interior — light warm mineral surfaces, bronze hardware, generous air.
+PICTURE: full-bleed photograph of a lit sanca and 3D plaster wall under the header.
+COLOUR and TYPE: mineral off-white ground, charcoal ink, bronze accent; Lora headings, Inter text.
+LAYOUT: classic company site — hero, services grid, filtered projects, about, process, service area, contact.
+*/
+:root{
+  color-scheme: light;
+  --bg:#F5F3EF; --paper:#FFFFFF; --ink:#1C1B19; --ink2:#3A3733; --muted:#6E6A63; --line:#E3DED6;
+  --bronze:#A47A4B; --bronze-d:#86613A; --dark:#161513; --dark2:#201E1B; --cream:#EFE9E0;
+  --serif:"Lora", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --r:14px; --max:1240px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(5vw,20px)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-0.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.08}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+.kicker{font:600 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+.lead{color:var(--muted);font-size:17px;max-width:58ch}
+.sec{padding:clamp(72px,9vw,128px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head .kicker{margin-bottom:14px}
+
+/* demo bar */
+.demo-bar{position:relative;z-index:60;background:#0d0c0b;color:#d9d3c9;font:500 12.5px/1.4 var(--sans);text-align:center;padding:9px 16px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.demo-bar b{color:#e8c99c;font-weight:600}
+.demo-bar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+html.embed .demo-bar a, html.shot .demo-bar{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--sans);letter-spacing:.01em;transition:transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-bronze{background:var(--bronze);color:#fff;box-shadow:0 10px 30px -12px rgba(164,122,75,.75)}
+.btn-bronze:hover{background:var(--bronze-d);transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+.btn-line{border:1px solid var(--line);background:var(--paper)}
+.btn-line:hover{border-color:var(--bronze);color:var(--bronze-d)}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:6px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;height:76px;display:flex;align-items:center;transition:background .35s ease, box-shadow .35s ease, color .35s ease;color:#fff;margin-bottom:-76px}
+.hd .wrap{display:flex;align-items:center;gap:28px;width:100%}
+.hd.solid{background:rgba(250,248,245,.92);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo svg{width:38px;height:38px}
+.logo b{display:block;font:600 17px/1 var(--serif);letter-spacing:.14em}
+.logo small{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:14.5px}
+.nav a{opacity:.86;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .3s ease}
+.nav a:hover{opacity:1}.nav a:hover::after{right:0}
+.hd .btn{min-height:42px;padding:0 18px;font-size:14px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:transparent;border-radius:10px}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:transform .3s ease, opacity .3s}
+.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,920px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:#1a1612}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.04);animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes heroIn{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.82) 0%,rgba(14,11,8,.55) 38%,rgba(14,11,8,.05) 70%),linear-gradient(0deg,rgba(14,11,8,.7) 0%,rgba(14,11,8,0) 40%)}
+.hero-in{position:relative;z-index:2;padding-top:150px;padding-bottom:40px}
+.hero .kicker{color:#e6c79a;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,5.6vw,72px);line-height:1.04;max-width:13ch}
+.hero-in>p:not(.kicker){margin-top:22px;max-width:46ch;font-size:clamp(16px,1.4vw,18.5px);color:rgba(255,255,255,.84)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-feats{position:relative;z-index:2;list-style:none;margin:0;padding:22px 0 28px;border-top:1px solid rgba(255,255,255,.16);display:flex;gap:12px 40px;flex-wrap:wrap;font-size:14.5px;color:rgba(255,255,255,.85)}
+.hero-feats li{display:flex;align-items:center;gap:10px}
+.hero-feats li::before{content:"";width:7px;height:7px;border-radius:50%;background:#e6c79a}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease, box-shadow .35s ease}
+.svc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(40,30,20,.45)}
+.svc figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--cream)}
+.svc img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc:hover img{transform:scale(1.05)}
+.svc-b{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc-b p{color:var(--muted);font-size:15px}
+.svc-b button{margin-top:auto;align-self:flex-start;border:0;background:none;padding:8px 0 0;font-weight:600;font-size:14.5px;color:var(--bronze-d);display:inline-flex;gap:8px;align-items:center}
+.svc-b button:hover{gap:12px}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--paper);border-radius:999px;min-height:42px;padding:0 18px;font-size:14px;font-weight:500;transition:all .25s}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(120px,13vw,170px);grid-auto-flow:dense;gap:16px}
+.proj a{position:relative;border-radius:12px;overflow:hidden;background:var(--cream);transition:opacity .4s ease, transform .4s ease}
+.proj a.hide{display:none}
+.proj img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.proj a:hover img{transform:scale(1.05)}
+.proj a span{position:absolute;left:14px;bottom:14px;right:14px;color:#fff;font-size:14px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.6);display:flex;justify-content:space-between;gap:10px}
+.proj a span em{font-style:normal;opacity:.8;font-size:12px;letter-spacing:.12em;text-transform:uppercase;align-self:end}
+.proj a::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 45%);pointer-events:none}
+.p1{grid-column:span 7;grid-row:span 3}.p2{grid-column:span 5;grid-row:span 3}.p3{grid-column:span 4;grid-row:span 3}.p4{grid-column:span 8;grid-row:span 3}.p5{grid-column:span 5;grid-row:span 3}.p6{grid-column:span 7;grid-row:span 3}.p7{grid-column:span 12;grid-row:span 3}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,88px);align-items:center}
+.about figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--cream)}
+.about figure img{width:100%;height:100%;object-fit:cover}
+.about h2{margin:14px 0 20px}
+.about p+p{margin-top:14px}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+.values b{display:block;font:600 17px/1.3 var(--serif);margin-bottom:6px}
+.values span{color:var(--muted);font-size:14.5px}
+
+/* process */
+.dark{background:var(--dark);color:#EDE8DF}
+.dark .lead{color:#a9a399}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
+.step{border-top:1px solid #3a3631;padding-top:22px;counter-increment:s}
+.step::before{content:counter(s,decimal-leading-zero);display:block;font:500 15px/1 var(--serif);color:#e6c79a;margin-bottom:22px}
+.step h3{color:#fff;margin-bottom:10px}
+.step p{color:#a9a399;font-size:15px}
+
+/* area */
+.area{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.cities li{list-style:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font-size:14.5px}
+.cities{padding:0}
+.map{position:relative;aspect-ratio:1/1;border-radius:var(--r);background:radial-gradient(circle at 50% 50%,#fff 0%,var(--cream) 70%);border:1px solid var(--line);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px)}
+.info{display:grid;gap:18px;margin-top:30px}
+.info div{display:flex;gap:14px;align-items:flex-start}
+.info svg{width:22px;height:22px;color:var(--bronze);flex:none;margin-top:2px}
+.info b{display:block;font-weight:600}
+.info span{color:var(--muted);font-size:15px}
+form{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:7px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px/1.4 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .2s, box-shadow .2s}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(164,122,75,.18)}
+form .btn{grid-column:1/-1;justify-self:start}
+form small{grid-column:1/-1;color:var(--muted);font-size:13px}
+
+/* footer */
+.ft{background:var(--dark2);color:#bdb6ab;padding:56px 0 34px;font-size:14.5px}
+.ft-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid #35312c}
+.ft .logo{color:#fff}
+.ft-cols{display:flex;gap:48px;flex-wrap:wrap}
+.ft-cols b{display:block;color:#fff;font-weight:600;margin-bottom:12px}
+.ft-cols a{display:block;padding:4px 0;color:#bdb6ab}
+.ft-cols a:hover{color:#fff}
+.ft-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:13px;color:#8e877c}
+
+/* floating */
+.fab{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:var(--bronze);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(120,80,40,.7);border:0}
+.fab svg{width:28px;height:28px}
+.fab::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--bronze);opacity:0;animation:ping 2.6s ease-out infinite}
+@keyframes ping{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+html.shot .fab,html.shot .toast{display:none}
+.toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,140%);background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px 14px 16px;max-width:min(520px,calc(100vw - 32px));display:flex;gap:12px;align-items:flex-start;box-shadow:0 20px 50px -18px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1);font-size:14.5px}
+.toast.on{transform:translate(-50%,0)}
+.toast svg{width:22px;height:22px;flex:none;color:#e6c79a;margin-top:1px}
+
+/* lightbox & modal */
+.lb,.modal{position:fixed;inset:0;z-index:100;display:none}
+.lb.on,.modal.on{display:block}
+.lb{background:rgba(10,9,8,.94)}
+.lb figure{position:absolute;inset:56px 70px 76px;margin:0;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb p{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#ddd5ca;font-size:14.5px;padding:0 70px}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center}
+.lb .x{top:14px;right:16px}.lb .pv{left:14px;top:50%;margin-top:-24px}.lb .nx{right:14px;top:50%;margin-top:-24px}
+.modal{background:rgba(20,18,16,.55);backdrop-filter:blur(4px)}
+.modal-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 28px));max-height:calc(100svh - 40px);overflow:auto;background:var(--paper);border-radius:18px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.modal-c img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.modal-b{padding:28px;display:flex;flex-direction:column;gap:12px}
+.modal-b ul{margin:4px 0 8px;padding-left:18px;color:var(--ink2);font-size:15px}
+.modal-b .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);display:grid;place-items:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in, html.shot .rv{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}
+  .nav{gap:18px;font-size:14px}
+  .hd .btn{display:none}
+}
+@media (max-width:820px){
+  .nav{position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:var(--paper);color:var(--ink);padding:8px 20px 20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3);transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s}
+  .nav a{padding:14px 0;border-bottom:1px solid var(--line);opacity:1}
+  .menu-open .nav{transform:none;opacity:1;pointer-events:auto}
+  .menu-open .hd{background:var(--paper);color:var(--ink)}
+  .burger{display:block}
+  .sec-head,.about,.area,.contact{grid-template-columns:minmax(0,1fr)}
+  .proj{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,40vw,260px)}
+  .proj a{grid-column:span 1 !important;grid-row:span 1 !important}
+  .proj a.p1,.proj a.p7{grid-column:span 2 !important}
+  .about figure{aspect-ratio:4/3}
+}
+@media (max-width:600px){
+  .svc-grid,.steps{grid-template-columns:minmax(0,1fr)}
+  .values{grid-template-columns:minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr)}
+  .hero-in{padding-top:120px}
+  .hero::after{background:linear-gradient(0deg,rgba(14,11,8,.88) 0%,rgba(14,11,8,.55) 55%,rgba(14,11,8,.2) 100%)}
+  .hero-feats{gap:10px 22px;font-size:13.5px}
+  .proj a span{font-size:12.5px;left:10px;right:10px;bottom:10px}
+  .proj a span em{display:none}
+  .proj a.p1 span em,.proj a.p7 span em{display:inline}
+  .modal-c{grid-template-columns:minmax(0,1fr)}
+  .modal-c img{min-height:0;aspect-ratio:16/9}
+  .lb figure{inset:64px 12px 90px}
+  .lb .pv,.lb .nx{top:auto;bottom:18px;margin:0}
+  .lb p{bottom:80px;padding:0 16px}
+  .toast{bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note"><span><b>Demonstração conceitual</b> · Gesso Prime é uma empresa fictícia criada pela Gesso Digital para mostrar o padrão dos sites.</span><a href="../index.html#demonstracao">← Voltar para a Gesso Digital</a></div>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Gesso Prime — início">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" stroke="currentColor" stroke-opacity=".55" stroke-width="1.4"/><path d="M11 31V19a9 9 0 0 1 18 0v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 31v-11a4.5 4.5 0 0 1 9 0v11" stroke="#C99A62" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span><b>GESSO PRIME</b><small>Soluções em gesso</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-bronze" href="#contato" data-wa><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z" stroke-linejoin="round"/><path d="M9 9.2c.3 1.9 1.9 3.6 3.8 4.2l1.1-1.1 1.8.8-.4 1.6c-3.4.2-6.6-2.9-6.6-6.3l1.6-.4.8 1.8L9 9.2Z" fill="currentColor" stroke="none"/></svg>Orçamento no WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <img src="sala.webp" srcset="sala-sm.webp 800w, sala.webp 1600w" sizes="100vw" alt="Sala de estar com sanca de gesso iluminada e parede de gesso 3D com spots" fetchpriority="high">
+  <div class="wrap hero-in">
+    <p class="kicker">Gesso 3D · Sancas · Forros · Drywall</p>
+    <h1>Acabamentos em gesso que valorizam cada ambiente.</h1>
+    <p>Projetos sob medida para residências e empresas, com execução limpa, prazo combinado e acabamento de alto padrão.</p>
+    <div class="cta">
+      <a class="btn btn-bronze" href="#contato" data-wa><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z" stroke-linejoin="round"/></svg>Pedir orçamento</a>
+      <a class="btn btn-ghost" href="#projetos">Ver projetos</a>
+    </div>
+  </div>
+  <div class="wrap"><ul class="hero-feats"><li>Orçamento sem compromisso</li><li>Obra limpa e organizada</li><li>Acabamento de alto padrão</li></ul></div>
+</section>
+
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Serviços</p><h2>Do forro ao detalhe final, tudo em gesso.</h2></div>
+      <p class="lead">Cada serviço começa com uma visita técnica: medimos, entendemos o ambiente e indicamos a solução mais bonita e durável para o seu espaço.</p>
+    </div>
+    <div class="svc-grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="sec" id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Projetos realizados</p><h2>Ambientes que falam por nós.</h2></div>
+      <div class="filters" role="group" aria-label="Filtrar projetos">
+        <button type="button" data-f="all" aria-pressed="true">Todos</button>
+        <button type="button" data-f="res" aria-pressed="false">Residencial</button>
+        <button type="button" data-f="com" aria-pressed="false">Comercial</button>
+        <button type="button" data-f="det" aria-pressed="false">Detalhes</button>
+      </div>
+    </div>
+    <div class="proj" id="proj"></div>
+  </div>
+</section>
+
+<section class="sec" id="sobre" style="background:var(--cream)">
+  <div class="wrap about">
+    <figure class="rv"><img src="moldura-sm.webp" srcset="moldura-sm.webp 640w, moldura.webp 1080w" sizes="(max-width:820px) 100vw, 45vw" alt="Parede com boiserie e moldura de gesso iluminada por luz natural" loading="lazy"></figure>
+    <div class="rv">
+      <p class="kicker">Sobre a Gesso Prime</p>
+      <h2>Técnica de obra, cuidado de ateliê.</h2>
+      <p class="lead">Somos especialistas em acabamentos em gesso para casas, apartamentos e espaços comerciais. Do primeiro risco à última demão, cada etapa é planejada para que o resultado fique bonito no dia da entrega e continue bonito por muitos anos.</p>
+      <p class="lead">Trabalhamos com equipe própria, materiais de primeira linha e um cronograma claro, combinado antes de começar.</p>
+      <div class="values">
+        <div><b>Planejamento</b><span>Medição precisa e projeto aprovado antes da obra.</span></div>
+        <div><b>Obra limpa</b><span>Proteção do ambiente e limpeza ao fim de cada dia.</span></div>
+        <div><b>Acabamento fino</b><span>Juntas invisíveis, cantos retos e superfícies prontas para pintura.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="processo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><p class="kicker">Como trabalhamos</p><h2 style="color:#fff">Um processo simples, do orçamento à entrega.</h2></div>
+      <p class="lead">Você sabe exatamente o que vai acontecer em cada etapa — sem surpresas no meio do caminho.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Visita técnica</h3><p>Vamos até o local, medimos e entendemos o que você imagina para o ambiente.</p></div>
+      <div class="step rv"><h3>Orçamento detalhado</h3><p>Proposta clara, com materiais, prazos e valores separados por serviço.</p></div>
+      <div class="step rv"><h3>Execução</h3><p>Equipe própria, cronograma combinado e obra organizada do início ao fim.</p></div>
+      <div class="step rv"><h3>Entrega</h3><p>Vistoria final com você, ajustes de acabamento e ambiente pronto para pintura.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="atendimento">
+  <div class="wrap area">
+    <div class="rv">
+      <p class="kicker">Área de atendimento</p>
+      <h2>Atendemos Campinas e toda a região.</h2>
+      <p class="lead" style="margin-top:18px">Residências, condomínios, lojas e escritórios. Para obras fora da lista, consulte disponibilidade.</p>
+      <ul class="cities"><li>Campinas</li><li>Valinhos</li><li>Vinhedo</li><li>Paulínia</li><li>Sumaré</li><li>Hortolândia</li><li>Indaiatuba</li><li>Jaguariúna</li></ul>
+    </div>
+    <div class="map rv" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#A47A4B" stop-opacity=".22"/><stop offset="1" stop-color="#A47A4B" stop-opacity="0"/></radialGradient><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#cfc6b8"/></pattern></defs>
+        <rect width="400" height="400" fill="url(#dots)"/>
+        <circle cx="200" cy="200" r="170" fill="url(#g)"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#A47A4B" stroke-opacity=".35" stroke-dasharray="3 6"/>
+        <circle cx="200" cy="200" r="92" fill="none" stroke="#A47A4B" stroke-opacity=".25" stroke-dasharray="3 6"/>
+        <g fill="#1C1B19" font-family="Inter, sans-serif" font-size="12" font-weight="500">
+          <circle cx="200" cy="200" r="7" fill="#A47A4B"/><circle cx="200" cy="200" r="14" fill="none" stroke="#A47A4B" stroke-opacity=".5"/>
+          <text x="214" y="196">Campinas</text>
+          <circle cx="246" cy="262" r="4"/><text x="254" y="266">Valinhos</text>
+          <circle cx="262" cy="300" r="4"/><text x="270" y="304">Vinhedo</text>
+          <circle cx="176" cy="122" r="4"/><text x="104" y="118">Paulínia</text>
+          <circle cx="128" cy="196" r="4"/><text x="70" y="214">Sumaré</text>
+          <circle cx="150" cy="248" r="4"/><text x="70" y="262">Hortolândia</text>
+          <circle cx="164" cy="318" r="4"/><text x="86" y="336">Indaiatuba</text>
+          <circle cx="236" cy="104" r="4"/><text x="244" y="100">Jaguariúna</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contato" style="padding-top:0">
+  <div class="wrap contact">
+    <div class="rv">
+      <p class="kicker">Contato</p>
+      <h2>Vamos transformar o seu ambiente?</h2>
+      <p class="lead" style="margin-top:18px">Conte o que você precisa. Respondemos com horário para a visita técnica e um orçamento sem compromisso.</p>
+      <div class="info">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z" stroke-linejoin="round"/></svg><p><b>WhatsApp</b><span>Atendimento de segunda a sábado</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg><p><b>E-mail</b><span>contato@gessoprime.demo</span></p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>Base</b><span>Campinas — SP</span></p></div>
+      </div>
+    </div>
+    <form class="rv" id="form" novalidate>
+      <label>Nome<input name="nome" autocomplete="name" placeholder="Seu nome" required></label>
+      <label>Cidade<input name="cidade" autocomplete="address-level2" placeholder="Onde é a obra?"></label>
+      <label class="full">Serviço<select name="servico"><option>Gesso 3D</option><option>Sanca e iluminação</option><option>Forro de gesso</option><option>Drywall</option><option>Molduras e acabamentos</option><option>Painel decorativo</option><option>Ainda não sei</option></select></label>
+      <label class="full">Mensagem<textarea name="msg" placeholder="Conte um pouco sobre o ambiente e as medidas aproximadas."></textarea></label>
+      <button class="btn btn-dark" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z" stroke-linejoin="round"/></svg>Enviar pelo WhatsApp</button>
+      <small>Ao enviar, sua mensagem chega pronta no nosso WhatsApp.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <a class="logo" href="#inicio"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" stroke="currentColor" stroke-opacity=".55" stroke-width="1.4"/><path d="M11 31V19a9 9 0 0 1 18 0v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M15.5 31v-11a4.5 4.5 0 0 1 9 0v11" stroke="#C99A62" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>GESSO PRIME</b><small>Soluções em gesso</small></span></a>
+        <p style="margin-top:18px;max-width:34ch">Gesso 3D, sancas, forros, drywall e acabamentos finos para residências e empresas.</p>
+      </div>
+      <div class="ft-cols">
+        <div><b>Navegação</b><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div>
+        <div><b>Serviços</b><a href="#servicos">Gesso 3D</a><a href="#servicos">Sancas</a><a href="#servicos">Forros</a><a href="#servicos">Drywall</a></div>
+      </div>
+    </div>
+    <div class="ft-bot"><span>© 2026 Gesso Prime · Empresa fictícia — demonstração conceitual.</span><span>Site criado por Gesso Digital</span></div>
+  </div>
+</footer>
+
+<button class="fab" type="button" data-wa aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5Z" stroke-linejoin="round"/><path d="M9 9.2c.3 1.9 1.9 3.6 3.8 4.2l1.1-1.1 1.8.8-.4 1.6c-3.4.2-6.6-2.9-6.6-6.3l1.6-.4.8 1.8L9 9.2Z" fill="currentColor" stroke="none"/></svg></button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01" stroke-linecap="round"/></svg><span id="toastTxt"></span></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de projetos">
+  <figure><img id="lbImg" alt=""></figure><p id="lbCap"></p>
+  <button class="x" type="button" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="pv" type="button" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="nx" type="button" aria-label="Próxima"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-c">
+    <img id="mImg" alt="">
+    <div class="modal-b">
+      <button class="x" type="button" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <p class="kicker">Serviço</p><h3 id="mTitle"></h3><p id="mText" style="color:var(--muted)"></p><ul id="mList"></ul>
+      <a class="btn btn-bronze" href="#contato" data-wa style="align-self:flex-start">Pedir orçamento</a>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const IMG = '';
+const root = document.documentElement;
+let EMBED = false; try { EMBED = !!window.frameElement; } catch (e) { EMBED = false; }
+if (EMBED) root.classList.add('embed');
+if (location.hash === '#shot') { root.classList.add('shot'); const hh = innerHeight; addEventListener('DOMContentLoaded', () => { const h = document.querySelector('.hero'); if (h) h.style.minHeight = Math.min(hh, 920) + 'px'; }); }
+
+const services = [
+  { id:'3d', img:'onda', t:'Gesso 3D', d:'Paredes com relevo que ganham vida com a luz. Modelos ondulados, geométricos e personalizados.', l:['Placas 3D de alta resistência','Assentamento alinhado e juntas invisíveis','Projeto de iluminação para valorizar o relevo'] },
+  { id:'sanca', img:'sala', t:'Sancas e iluminação', d:'Sancas abertas, fechadas e invertidas com LED embutido para uma luz suave e indireta.', l:['Sanca aberta, fechada ou invertida','Preparação para fita de LED e spots','Acabamento pronto para pintura'] },
+  { id:'forro', img:'forro', t:'Forros de gesso', d:'Forros lisos, rebaixados e com recortes que escondem a estrutura e organizam a iluminação.', l:['Forro liso, rebaixado ou tabicado','Recortes circulares e rasgos de luz','Alçapões e acessos discretos'] },
+  { id:'drywall', img:'quarto', t:'Drywall', d:'Paredes, divisórias, nichos e cabeceiras com rapidez de montagem e obra limpa.', l:['Divisórias e paredes internas','Nichos iluminados e cabeceiras','Isolamento acústico sob consulta'] },
+  { id:'molduras', img:'moldura', t:'Molduras e acabamentos', d:'Roda-tetos, boiseries e molduras clássicas ou contemporâneas, com cantos perfeitos.', l:['Roda-teto e cimalhas','Boiserie e molduras de parede','Restauração de peças antigas'] },
+  { id:'paineis', img:'ripado', t:'Painéis decorativos', d:'Painéis ripados e esculpidos para salas, halls e recepções, com ou sem iluminação.', l:['Ripado em gesso sob medida','Perfis de LED embutidos','Painéis para TV e home theater'] }
+];
+const projects = [
+  { img:'sala', c:'res', t:'Sala com sanca e parede 3D', k:'Residencial', cls:'p1' },
+  { img:'onda', c:'det', t:'Parede 3D modelo onda', k:'Detalhe', cls:'p2' },
+  { img:'ripado', c:'det', t:'Painel ripado com LED', k:'Detalhe', cls:'p3' },
+  { img:'forro', c:'res', t:'Forro com sanca circular', k:'Residencial', cls:'p4' },
+  { img:'quarto', c:'res', t:'Cabeceira em drywall com luz', k:'Residencial', cls:'p6' },
+  { img:'moldura', c:'det', t:'Boiserie e roda-teto', k:'Detalhe', cls:'p5' },
+  { img:'recepcao', c:'com', t:'Recepção com rasgos de luz', k:'Comercial', cls:'p7' }
+];
+const portrait = { onda:1, ripado:1, moldura:1 };
+const src = (n, small) => IMG + n + (small ? '-sm' : '') + '.webp';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+document.getElementById('svc').innerHTML = services.map((s, i) =>
+  `<article class="svc rv" style="transition-delay:${(i % 3) * 90}ms"><figure><img src="${src(s.img, true)}" alt="${esc(s.t)}" loading="lazy"></figure>
+   <div class="svc-b"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><button type="button" data-svc="${i}">Saiba mais <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article>`).join('');
+
+document.getElementById('proj').innerHTML = projects.map((p, i) =>
+  `<a href="${src(p.img)}" class="${p.cls} rv" data-c="${p.c}" data-i="${i}"><img src="${src(p.img, true)}" ${portrait[p.img] ? '' : `srcset="${src(p.img, true)} 800w, ${src(p.img)} 1600w" sizes="(max-width:820px) 100vw, 60vw"`} alt="${esc(p.t)}" loading="lazy"><span>${esc(p.t)}<em>${esc(p.k)}</em></span></a>`).join('');
+
+// header state
+const hd = document.getElementById('hd');
+const onScroll = () => { hd.classList.toggle('solid', window.scrollY > 40); };
+window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+// mobile menu
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => { const open = !document.body.classList.contains('menu-open'); document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); });
+document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); }));
+
+// toast (demo actions)
+const toast = document.getElementById('toast'), toastTxt = document.getElementById('toastTxt'); let tt;
+const say = msg => { toastTxt.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 4200); };
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-wa]');
+  if (w) { e.preventDefault(); closeModal(); say('Demonstração: no seu site, este botão abre uma conversa no seu WhatsApp com uma mensagem de orçamento já escrita.'); }
+});
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = e.target.nome.value.trim();
+  say(nome ? `Obrigado, ${nome}! Na versão real, sua mensagem chega pronta no WhatsApp da empresa.` : 'Preencha seu nome para continuar. Na versão real, a mensagem chega pronta no WhatsApp da empresa.');
+});
+
+// services modal
+const modal = document.getElementById('modal');
+const openModal = i => { const s = services[i]; document.getElementById('mImg').src = src(s.img, true); document.getElementById('mImg').alt = s.t; document.getElementById('mTitle').textContent = s.t; document.getElementById('mText').textContent = s.d; document.getElementById('mList').innerHTML = s.l.map(x => `<li>${esc(x)}</li>`).join(''); modal.classList.add('on'); modal.querySelector('.x').focus(); };
+function closeModal(){ modal.classList.remove('on'); }
+document.getElementById('svc').addEventListener('click', e => { const b = e.target.closest('[data-svc]'); if (b) openModal(+b.dataset.svc); });
+modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.x')) closeModal(); });
+
+// filters
+const fbtns = document.querySelectorAll('.filters button');
+fbtns.forEach(b => b.addEventListener('click', () => {
+  fbtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('#proj a').forEach(a => a.classList.toggle('hide', f !== 'all' && a.dataset.c !== f));
+}));
+
+// lightbox
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'); let cur = 0;
+const visible = () => [...document.querySelectorAll('#proj a:not(.hide)')].map(a => +a.dataset.i);
+const show = i => { cur = i; const p = projects[i]; lbImg.src = src(p.img); lbImg.alt = p.t; lbCap.textContent = p.t + ' · ' + p.k; };
+const step = d => { const v = visible(); const k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); };
+document.getElementById('proj').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); show(+a.dataset.i); lb.classList.add('on'); lb.querySelector('.x').focus(); });
+lb.addEventListener('click', e => { if (e.target.closest('.x') || e.target === lb) lb.classList.remove('on'); else if (e.target.closest('.pv')) step(-1); else if (e.target.closest('.nx')) step(1); });
+let sx = null; lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive:true });
+lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); sx = null; });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { lb.classList.remove('on'); closeModal(); }
+  if (lb.classList.contains('on')) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
+});
+
+// reveal
+if (!root.classList.contains('shot') && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin:'0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+} else document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
